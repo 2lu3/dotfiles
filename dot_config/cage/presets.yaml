@@ -5,8 +5,20 @@ presets:
       - "/tmp"
       - "$HOME/.codex"
       - "$HOME/.paseo"
+  claude:
+    allow:
+      - "$HOME/ghq"
+      - "/tmp"
+      - "$HOME/.paseo"
+      - "$HOME/.claude"
+      - "$HOME/.claude.json"
+      - "$HOME/.cache/claude-cli-nodejs"
+      - "$XDG_RUNTIME_DIR/cc-socks"
 
 auto-presets:
   - command: codex
     presets:
       - workspace
+  - command: claude
+    presets:
+      - claude

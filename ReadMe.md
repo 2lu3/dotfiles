@@ -165,6 +165,8 @@ GOBIN="$HOME/.local/bin" mise exec go@1.25 -- go install github.com/Warashi/cage
 
 Linux で Cage の書き込み制限を有効にするには、Landlock ABI 2 以降が必要です。Ubuntu 22.04 の標準カーネル（5.15）は対象外で、Ubuntu 24.04 の標準カーネル（6.8）以降を使用してください。
 
-`~/.local/bin` の claude、paseo、oco の起動スクリプトは、`mise which --tool` で取得した本体の絶対パスを `mise exec` で実行します。`mise exec` の中でも `~/.local/bin` が PATH の先頭に残るため、コマンド名で呼ぶと起動スクリプト自身を呼び続けて終わらなくなるのを防ぎます。
+`~/.local/bin` の paseo、oco の起動スクリプトは、`mise which --tool` で取得した本体の絶対パスを `mise exec` で実行します。`mise exec` の中でも `~/.local/bin` が PATH の先頭に残るため、コマンド名で呼ぶと起動スクリプト自身を呼び続けて終わらなくなるのを防ぎます。
 
-Codex の起動スクリプトは、`mise which --tool` で取得した Codex 本体の絶対パスを Cage に渡します。`PATH` 上の同じ起動スクリプトを再実行することで、Landlock の制限が繰り返し適用され、上限に達するのを防ぎます。
+Codex と Claude Code の起動スクリプトは、`mise which --tool` で取得した本体の絶対パスを Cage に渡します。`PATH` 上の同じ起動スクリプトを再実行することで、Landlock の制限が繰り返し適用され、上限に達するのを防ぎます。
+
+Cage が書き込みを許可するパスは `~/.config/cage/presets.yaml` で、コマンドごとに設定します。Claude Code には、作業用の `~/ghq`・`/tmp`・`~/.paseo` に加え、設定と認証情報の `~/.claude`・`~/.claude.json`、ログの `~/.cache/claude-cli-nodejs`、セッション間通信のソケットを置く `$XDG_RUNTIME_DIR/cc-socks` への書き込みを許可します。

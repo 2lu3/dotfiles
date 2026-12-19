@@ -122,6 +122,18 @@ Neovim は絶対行番号を常時表示します。相対行番号を使いた�
 
 zsh では `~/.local/bin` を PATH の先頭に置き、そこにある `codex` などのコマンドを優先します。Homebrew や mise の初期化後に加え、プロンプト表示前とディレクトリ移動後にもこの順序を保ちます。
 
+### Claude Code の個人用アカウント
+
+`~/.claude` とは別に、個人用アカウントの設定ディレクトリ `~/.claude-personal` を使えます。このディレクトリがある環境でだけ、`CLAUDE.md`、`dot_agents` の rules と skills、起動スクリプト `~/.local/bin/claude-personal` を配布します。ディレクトリがなければ何も配布しません。`claude-personal` は `CLAUDE_CONFIG_DIR=~/.claude-personal` を設定して `~/.local/bin/claude` を起動するので、ai 機能が必要です。
+
+使い始めるときは、ディレクトリを作ってから配布します。
+
+```bash
+mkdir ~/.claude-personal && chezmoi apply
+```
+
+次に `claude-personal` を起動して個人アカウントでログインし、`/status` で個人アカウントになっていることを確認します。
+
 ## アップデート方法
 
 ```bash

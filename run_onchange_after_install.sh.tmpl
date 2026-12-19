@@ -1,4 +1,5 @@
 #!/bin/bash
+# Reruns when this script or the mise config changes: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
 set -euo pipefail
 
 export PATH="$HOME/.local/bin:$PATH"
@@ -50,8 +51,6 @@ install_brew_formula() {
 
     if ! brew list --formula "$formula" >/dev/null 2>&1; then
         brew install "$formula"
-    elif [ "$formula" = "neovim" ]; then
-        brew upgrade "$formula"
     fi
 }
 
@@ -148,15 +147,17 @@ setup_mise_tools() {
     if [ "$AI_FEATURE_ENABLED" = "true" ]; then
         mise exec {{ .mise_tools.node | quote }} {{ .mise_tools.ai.oco | quote }} -- oco config set OCO_LANGUAGE=ja
         mise exec {{ .mise_tools.node | quote }} {{ .mise_tools.ai.oco | quote }} -- oco config set OCO_EMOJI=true
-        GOBIN="$HOME/.local/bin" mise exec {{ .mise_tools.go | quote }} -- go install github.com/Warashi/cage@latest
+        if [ ! -x "$HOME/.local/bin/cage" ]; then
+            GOBIN="$HOME/.local/bin" mise exec {{ .mise_tools.go | quote }} -- go install github.com/Warashi/cage@latest
+        fi
     fi
 }
 
 setup_python_tools() {
     export UV_TOOL_BIN_DIR="$HOME/.local/bin"
-    uv tool install --upgrade --managed-python pynvim
-    uv tool install --upgrade --managed-python doq
-    uv tool install --upgrade --managed-python ruff
+    uv tool install --managed-python pynvim
+    uv tool install --managed-python doq
+    uv tool install --managed-python ruff
 }
 
 if [ "$SHELL_FEATURE_ENABLED" = "true" ]; then
@@ -174,23 +175,3 @@ fi
 if [ "$DEV_FEATURE_ENABLED" = "true" ]; then
     setup_python_tools
 fi
-
-source_directory="$HOME/.agents"
-
-copy_shared_entries() (
-    local source="$1" destination="$2" entry
-    shopt -s dotglob nullglob
-    for entry in "$source"/*; do
-        if [ "$entry" -ef "$destination/${entry##*/}" ]; then
-            continue
-        fi
-        cp -R "$entry" "$destination/"
-    done
-)
-
-for target in codex claude; do
-    target_directory="$HOME/.$target"
-    mkdir -p "$target_directory/rules" "$target_directory/skills"
-    copy_shared_entries "$source_directory/rules" "$target_directory/rules"
-    copy_shared_entries "$source_directory/skills" "$target_directory/skills"
-done

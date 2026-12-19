@@ -116,6 +116,8 @@ chezmoi apply
 
 Neovim は絶対行番号を常時表示します。相対行番号を使いたい場合は、`~/.config/nvim/lua/config/options.lua` の `vim.opt.number` に加えて `vim.opt.relativenumber = true` を設定してください。
 
+`chezmoi apply` と `chezmoi update` で導入処理が実行されるのは、導入スクリプト、選択した機能、パッケージ一覧、mise の設定のいずれかが変わったときだけです。導入済みのツールは更新しないので、更新には「アップデート方法」のコマンドを使います。`dot_agents` の rules と skills は、その中身が変わったときに `~/.claude` と `~/.codex` へコピーします。
+
 インストール後は、`.zshenv` に `.zshenv.local` を読み込む行を一度だけ追加します。shell 機能を有効にした場合は、`.zshenv.global` と `.zshrc.global` も同様に読み込みます。この処理は macOS と Linux の両方で動作します。
 
 zsh では `~/.local/bin` を PATH の先頭に置き、そこにある `codex` などのコマンドを優先します。Homebrew や mise の初期化後に加え、プロンプト表示前とディレクトリ移動後にもこの順序を保ちます。

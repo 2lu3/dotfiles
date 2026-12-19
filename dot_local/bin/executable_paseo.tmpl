@@ -12,7 +12,9 @@ else
     exit 1
 fi
 
-exec "$mise_command" exec {{ .mise_tools.node | quote }} {{ .mise_tools.ai.paseo | quote }} -- paseo "$@"
+# Resolve the real binary so mise exec cannot invoke this wrapper again via PATH.
+paseo_command="$("$mise_command" which --tool {{ .mise_tools.ai.paseo | quote }} paseo)"
+exec "$mise_command" exec {{ .mise_tools.node | quote }} {{ .mise_tools.ai.paseo | quote }} -- "$paseo_command" "$@"
 {{- else -}}
 #!/bin/sh
 echo "The ai feature is disabled; enable it in chezmoi's configuration to use paseo." >&2

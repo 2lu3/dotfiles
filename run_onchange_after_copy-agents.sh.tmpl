@@ -20,7 +20,11 @@ copy_shared_entries() (
     done
 )
 
-for target in codex claude; do
+targets=(codex claude)
+{{- if stat (joinPath .chezmoi.homeDir ".claude-personal") }}
+targets+=(claude-personal)
+{{- end }}
+for target in "${targets[@]}"; do
     target_directory="$HOME/.$target"
     mkdir -p "$target_directory/rules" "$target_directory/skills"
     copy_shared_entries "$source_directory/rules" "$target_directory/rules"

@@ -12,6 +12,12 @@
 .config/wezterm/**
 {{- end }}
 
+{{- if not (stat (joinPath .chezmoi.homeDir ".claude-personal")) }}
+.claude-personal
+.claude-personal/**
+.local/bin/claude-personal
+{{- end }}
+
 ReadMe.md
 images
 obsolete

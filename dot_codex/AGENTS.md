@@ -6,7 +6,7 @@
 | --- | --- |
 | `~/.codex/rules/general-workflow.md` | General workflow, scope, verification, and output rules. |
 | `~/.codex/rules/git.md` | Git safety, merge, and commit rules. |
-| `~/.codex/rules/task-management.md` | Task tracker status and workflow rules. |
+| `~/.codex/rules/task-management.md` | Task tracker status, title, and workflow rules. |
 | `~/.codex/rules/python.md` | Python package-management rules using uv. |
 
 ## Skills

@@ -11,23 +11,23 @@ presets:
       - "/dev/nvidia0"
       - "/dev/nvidia-uvm"
       - "/dev/nvidia-uvm-tools"
+      - "/dev/shm"
 
   claude:
     allow:
       - "$HOME/ghq"
       - "/tmp"
       - "$HOME/.paseo"
+      - "$HOME/.cache"
+      - "$XDG_RUNTIME_DIR/cc-socks"
       - "$HOME/.claude"
       - "$HOME/.claude.json"
-      - "$HOME/.cache/claude-cli-nodejs"
-      - "$XDG_RUNTIME_DIR/cc-socks"
       # GPU（CUDA はデバイスを読み書きで開く）
       - "/dev/nvidiactl"
       - "/dev/nvidia0"
       - "/dev/nvidia-uvm"
       - "/dev/nvidia-uvm-tools"
-      - "$HOME/.cache/uv"
-      - "$HOME/.cache"
+      - "/dev/shm"
 
 auto-presets:
   - command: codex

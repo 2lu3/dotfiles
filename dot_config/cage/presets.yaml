@@ -5,6 +5,13 @@ presets:
       - "/tmp"
       - "$HOME/.codex"
       - "$HOME/.paseo"
+      - "$HOME/.cache"
+      # GPU（CUDA はデバイスを読み書きで開く）
+      - "/dev/nvidiactl"
+      - "/dev/nvidia0"
+      - "/dev/nvidia-uvm"
+      - "/dev/nvidia-uvm-tools"
+
   claude:
     allow:
       - "$HOME/ghq"
@@ -20,6 +27,7 @@ presets:
       - "/dev/nvidia-uvm"
       - "/dev/nvidia-uvm-tools"
       - "$HOME/.cache/uv"
+      - "$HOME/.cache"
 
 auto-presets:
   - command: codex

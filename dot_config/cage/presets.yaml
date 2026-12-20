@@ -14,6 +14,12 @@ presets:
       - "$HOME/.claude.json"
       - "$HOME/.cache/claude-cli-nodejs"
       - "$XDG_RUNTIME_DIR/cc-socks"
+      # GPU（CUDA はデバイスを読み書きで開く）
+      - "/dev/nvidiactl"
+      - "/dev/nvidia0"
+      - "/dev/nvidia-uvm"
+      - "/dev/nvidia-uvm-tools"
+      - "$HOME/.cache/uv"
 
 auto-presets:
   - command: codex

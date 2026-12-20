@@ -3,18 +3,21 @@
 set -eu
 
 mise_command=''
-if command -v mise >/dev/null 2>&1; then
-    mise_command="$(command -v mise)"
-elif [ -x "$HOME/.local/bin/mise" ]; then
-    mise_command="$HOME/.local/bin/mise"
-else
+# Services such as systemd units may start this wrapper without Homebrew on PATH.
+for candidate in "$(command -v mise || true)" "$HOME/.local/bin/mise" "$HOME/.linuxbrew/bin/mise" /home/linuxbrew/.linuxbrew/bin/mise /opt/homebrew/bin/mise /usr/local/bin/mise; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+        mise_command="$candidate"
+        break
+    fi
+done
+if [ -z "$mise_command" ]; then
     echo "mise is required for the ai feature." >&2
     exit 1
 fi
 
 # Resolve the real binary so cage cannot invoke this wrapper again via PATH.
 claude_command="$("$mise_command" which --tool {{ .mise_tools.ai.claude | quote }} claude)"
-exec "$mise_command" exec {{ .mise_tools.node | quote }} {{ .mise_tools.ai.claude | quote }} -- cage -config "$HOME/.config/cage/presets.yaml" "$claude_command" "$@"
+exec "$mise_command" exec {{ .mise_tools.node | quote }} {{ .mise_tools.ai.claude | quote }} -- "$HOME/.local/bin/cage" -config "$HOME/.config/cage/presets.yaml" "$claude_command" "$@"
 {{- else -}}
 #!/bin/sh
 echo "The ai feature is disabled; enable it in chezmoi's configuration to use claude." >&2
